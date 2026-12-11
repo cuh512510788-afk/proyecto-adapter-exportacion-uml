@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="690" viewBox="0 0 1140 690">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .pkg { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 6,4; }
+      .pkg-label { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #334155; }
+      .box { fill: #ffffff; stroke: #1e3a8a; stroke-width: 1.8; }
+      .box-header { fill: #1e3a8a; }
+      .box-header-tgt { fill: #0f766e; }
+      .box-header-adp { fill: #4338ca; }
+      .class-name { font-family: Arial, sans-serif; font-size: 12.5px; font-weight: bold; fill: #ffffff; }
+      .stereotype { font-family: Arial, sans-serif; font-size: 10.5px; font-style: italic; fill: #e2e8f0; }
+      .member { font-family: Consolas, monospace; font-size: 10.5px; fill: #1e293b; }
+      .rel-label { font-family: Arial, sans-serif; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155" />
+    </marker>
+    <marker id="impl" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L11,6 L0,12 z" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="690" fill="#f1f5f9"/>
+  <text x="30" y="36" class="title">Diagrama de Clases UML — Patrón Adapter (Exportación de Diagramas)</text>
+  <text x="30" y="56" class="subtitle">Paquete base: mx.com.cuh.adaptador | Traducción de ExportadorDiagrama hacia MotorGraficoLegado</text>
+
+  <!-- Cliente y Objetivo -->
+  <rect x="25" y="82" width="540" height="600" rx="8" class="pkg"/>
+  <text x="40" y="104" class="pkg-label">paquete: cliente y objetivo</text>
+
+  <rect x="50" y="135" width="230" height="145" rx="4" class="box"/>
+  <rect x="50" y="135" width="230" height="34" rx="4" class="box-header"/>
+  <text x="165" y="148" text-anchor="middle" class="stereotype">&lt;&lt;Client&gt;&gt;</text>
+  <text x="165" y="162" text-anchor="middle" class="class-name">ClienteDocumentacion...</text>
+  <text x="62" y="192" class="member">- exportador: ExportadorDiagrama</text>
+  <text x="62" y="216" class="member">+ generarDiagrama(titulo, xml)</text>
+
+  <rect x="315" y="135" width="230" height="145" rx="4" class="box"/>
+  <rect x="315" y="135" width="230" height="34" rx="4" class="box-header-tgt"/>
+  <text x="430" y="148" text-anchor="middle" class="stereotype">&lt;&lt;Target&gt;&gt;</text>
+  <text x="430" y="162" text-anchor="middle" class="class-name">ExportadorDiagrama</text>
+  <text x="327" y="196" class="member">+ exportarSvg(tituloDiagrama,</text>
+  <text x="327" y="214" class="member">    contenidoXml): String</text>
+
+  <!-- Adaptador y Proveedor -->
+  <rect x="600" y="82" width="515" height="600" rx="8" class="pkg"/>
+  <text x="615" y="104" class="pkg-label">paquete: adaptador y proveedor</text>
+
+  <rect x="630" y="135" width="455" height="185" rx="4" class="box"/>
+  <rect x="630" y="135" width="455" height="34" rx="4" class="box-header-adp"/>
+  <text x="857" y="148" text-anchor="middle" class="stereotype">&lt;&lt;Adapter&gt;&gt;</text>
+  <text x="857" y="162" text-anchor="middle" class="class-name">AdaptadorMotorGraficoSvg</text>
+  <text x="642" y="192" class="member">- motorLegado: MotorGraficoLegado</text>
+  <text x="642" y="212" class="member">- anchoPorDefecto, altoPorDefecto: int</text>
+  <line x1="630" y1="224" x2="1085" y2="224" stroke="#cbd5e1"/>
+  <text x="642" y="246" class="member">+ exportarSvg(tituloDiagrama, contenidoXml): String</text>
+
+  <rect x="630" y="385" width="455" height="145" rx="4" class="box"/>
+  <rect x="630" y="385" width="455" height="34" rx="4" class="box-header"/>
+  <text x="857" y="398" text-anchor="middle" class="stereotype">&lt;&lt;Adaptee&gt;&gt;</text>
+  <text x="857" y="412" text-anchor="middle" class="class-name">MotorGraficoLegado</text>
+  <text x="642" y="446" class="member">+ renderizarLienzoVectorial(claveLienzo,</text>
+  <text x="642" y="466" class="member">    anchoPx, altoPx, cargaGrafica): String</text>
+
+  <!-- Relaciones -->
+  <line x1="280" y1="205" x2="315" y2="205" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="630" y1="205" x2="545" y2="205" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#impl)"/>
+  <line x1="857" y1="320" x2="857" y2="385" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="868" y="356" class="rel-label">delega (1)</text>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="690" viewBox="0 0 1140 690">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .actor-box { fill: #1e3a8a; stroke: #0f172a; stroke-width: 1.5; }
+      .adp-box { fill: #4338ca; stroke: #0f172a; stroke-width: 1.5; }
+      .leg-box { fill: #0f766e; stroke: #0f172a; stroke-width: 1.5; }
+      .actor-text { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+      .lifeline { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 6,5; }
+      .msg { font-family: Consolas, monospace; font-size: 11px; fill: #0f172a; }
+      .ok { font-family: Consolas, monospace; font-size: 11px; fill: #047857; font-weight: bold; }
+    </style>
+    <marker id="seq-arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="seq-ok" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="690" fill="#f8fafc"/>
+  <text x="30" y="36" class="title">Diagrama de Secuencia UML — Traducción de Solicitud mediante Adapter</text>
+  <text x="30" y="56" class="subtitle">ClienteDocumentacionArquitectura invoca exportarSvg() y AdaptadorMotorGraficoSvg traduce al motor legado</text>
+
+  <!-- Participantes -->
+  <rect x="60" y="80" width="265" height="42" rx="5" class="actor-box"/>
+  <text x="192" y="106" text-anchor="middle" class="actor-text">ClienteDocumentacionArquitectura</text>
+
+  <rect x="445" y="80" width="255" height="42" rx="5" class="adp-box"/>
+  <text x="572" y="106" text-anchor="middle" class="actor-text">AdaptadorMotorGraficoSvg</text>
+
+  <rect x="825" y="80" width="235" height="42" rx="5" class="leg-box"/>
+  <text x="942" y="106" text-anchor="middle" class="actor-text">MotorGraficoLegado</text>
+
+  <!-- Lineas de vida -->
+  <line x1="192" y1="122" x2="192" y2="660" class="lifeline"/>
+  <line x1="572" y1="122" x2="572" y2="660" class="lifeline"/>
+  <line x1="942" y1="122" x2="942" y2="660" class="lifeline"/>
+
+  <!-- Secuencia -->
+  <line x1="192" y1="175" x2="572" y2="175" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="208" y="168" class="msg">1. exportarSvg("Diagrama Clases", "&lt;svg/&gt;")</text>
+
+  <line x1="572" y1="245" x2="942" y2="245" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="585" y="238" class="msg">2. renderizarLienzoVectorial("DIAGRAMA-CLASES", 1200, 800, carga)</text>
+
+  <line x1="942" y1="320" x2="572" y2="320" stroke="#047857" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#seq-ok)"/>
+  <text x="585" y="313" class="ok">3. retorna resultado del motor legado</text>
+
+  <line x1="572" y1="395" x2="192" y2="395" stroke="#047857" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-ok)"/>
+  <text x="208" y="388" class="ok">4. retorna respuesta adaptada al cliente</text>
+</svg>
